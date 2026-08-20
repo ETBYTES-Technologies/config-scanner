@@ -1,0 +1,22 @@
+[project]
+name = "config-scanner"
+version = "0.1.0"
+description = "Multi-repo config drift scanner for microservice architectures"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+config-scanner = "config_scanner.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["config_scanner*"]
